@@ -1,0 +1,351 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="ie6 oldie"> <![endif]-->
+<!--[if IE 7]>    <html class="ie7 oldie"> <![endif]-->
+<!--[if IE 8]>    <html class="ie8 oldie"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="">
+<!--<![endif]-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的學習歷程</title>
+<link href="boilerplate.css" rel="stylesheet" type="text/css">
+<link href="style.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+body,td,th {
+	color: #333;
+	font-size: 18px;
+}
+</style>
+<!-- 
+若要深入了解檔案頂端 html 標籤周圍的條件式註解:
+paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/
+
+如果您使用自訂的 Modernizr 組建 (http://www.modernizr.com/)，請執行下列動作:
+* 在這裡將連結插入您的 js
+* 將下列連結移至 html5shiv
+* 將「no-js」類別新增至頂端的 html 標籤
+* 如果您在 Modernizr 組建中包含 MQ Polyfill，也可以將連結移至 respond.min.js 
+-->
+<!--[if lt IE 9]>
+<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+<script src="respond.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            /*後面是自動找使用者字型的意思*/
+            background: #0a1931;
+        }
+
+        /*全螢幕過場*/
+        .loader-wrapper {
+        position: fixed;
+        inset:0;
+        background:rgba(255,255,255,0.8);/*白色背景減少透明度*/
+        display: flex;/*置中內容*/
+        justify-content: center;/*左右*/
+        align-items: center;/*上下置中*/
+        flex-direction: column;
+        z-index:10000;/*圖層的概念*/
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+        /*：當之後透明度或可見性改變時，會慢慢過渡，不會突然消失*/。
+        }
+
+        .loader-wrapper.fadeOut {
+            opacity: 0;
+            visibility: hidden
+          }
+
+        .loader {
+            opacity: 0;
+            visibility: hidden;
+            /*原本 loading 畫面是看得到的。
+            加上 hide 後，先變透明。
+            再把它藏起來。*/
+            }
+
+        /*動畫轉圈*/
+        .spinner-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            animation: spin 1.5s linear infinite;
+            }
+
+        .loader-text {
+         margin-top: 16px;
+        font-size: 18px;
+        color: #333;
+        letter-spacing: 2px;
+        }
+
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        .content {
+        padding: 60px 24px;
+        text-align: center;
+        }
+
+        h1 {
+        margin-bottom: 16px;
+        }
+
+        /* 按鈕 */
+        .nav-btn {
+        background-color: rgb(177,187,200);
+        border: none; /* 去掉按鈕預設的立體邊框 */
+        padding: 12px 20px;
+        cursor: pointer; /* 滑鼠移過去會變成手指圖案 */
+        transition: 0.5s ease;
+        border-radius: 4px;
+        font-size: 16px;
+        color: #333;
+        font-family: inherit; /* 讓按鈕字體跟網頁一樣 */
+}
+
+        /* 滑鼠移入時的效果 */
+        .nav-btn:hover {
+            background-color: #7c94b8;  /* 顏色變深 */
+            transform: scale(1.05);      /* 稍微放大 */
+        }
+
+        /* 按下去時的效果 */
+        .nav-btn:active {
+            transform: scale(0.95);      /* 按下時縮小 */
+        }
+
+        .nav-btn a {
+            text-decoration: none;       /* 移除連結底線 */
+            color: #333;
+        }
+        .fuck {
+          width: 10px 0;
+          table-layout: fixed ;/*平均分配*/
+          text-align: center;  
+        }
+        .nav-btn td {
+          padding: 10px ;
+        }
+        #weee{
+          height: 300px;
+          width: 250px;"
+        }
+    </style>
+</head>
+<body style="font-family:'微軟正黑體 Light'">
+<!--過廠動畫-->
+<div class="loader-wrapper" id="loader">
+    <img src="loaderimg.png"class="spinner-img" alt="loading" height="80">
+    <div class="loader-text" id="loader-text">載入中</div>
+</div>
+
+<div class="gridContainer clearfix">
+  <div class="navbar" id="page-top">
+    <!--<table width="100%" height="30" border="0" align="center">-->
+      <div class="navbar">
+      <!--<table class="fuck">-->
+      <table>
+        <tr>
+        <th height="26" align="center" bgcolor="rgb(42,77,136)" scope="row"></th>
+        <td ><button align="center" class="nav-btn" onclick="location.href='#about'">關於我</a></button></td>
+        <td ><button align="center" class="nav-btn" onclick="location.href='#experience'">個人簡歷</a></button></td>
+        <td ><button align="center" class="nav-btn" onclick="location.href='#education'">服務學習</a></button></td>
+        <td ><button align="center" class="nav-btn" onclick="location.href='#skills'">個人作品集</a></button></td>
+        <td ><button align="center" class="nav-btn" onclick="location.href='#interests'">未來讀書計畫表</a></button></td>
+      </tr>
+      </table>
+     </div>
+  </div>
+  <div id="about">
+  <br>
+    <hr>
+    <h1> 林 <span class="text-primary">育德</span> </h1>
+    <div class="subheading mb-5"> <a href="s30706@cloud.ssvs.tp.edu.tw">s30706@cloud.ssvs.tp.edu.tw</a> </div>
+    
+    <p class="lead mb-5"><span style="color: blueviolet;">自我介紹</span></p>
+      <hr>
+  </div>
+  <div id="experience">
+  <br>
+    <table width="100%" ㄋborder="1">
+      <tbody>
+        <tr>
+          <td style="background-color:rgb(105,127,147)" colspan="4"><h2>個人簡歷</h2></td>
+        </tr>
+        <tr>
+          <td>姓名</td>
+          <td>林育德</td>
+          <td colspan="2" rowspan="4"><img src="0003.png" id="weee"></td>
+        </tr>
+        <tr>
+          <td>班級</td>
+          <td>二年七班</td>
+        </tr>
+        <tr>
+          <td>專長</td>
+          <td>python</td>
+        </tr>
+        <tr>
+          <td>證照</td>
+          <td>
+            <p>門市實務 <font color="#800080">丙級</font></p>
+            
+        </tr>
+        <tr>
+          <td style="background-color:rgb(214, 212, 201)" colspan="4" ><h4>校級幹部</h4></td>
+        </tr>
+        <tr>
+          <td><p>學生會</p></td>
+          <td colspan="2"><p>總務長</p></td>
+
+        </tr>
+        <tr>
+          <td style="background-color:rgb(80, 105, 130)"colspan="4"><h4>校內幹部經歷</h4></td>
+        </tr>
+        <tr>
+          <td><p>113學年度</p></td>
+          <td ><p>第一學期</p></td>
+          <td><p><font color="red">資訊股長</font>、英文、會計、數概小老師</p></td>
+        </tr>
+        <tr>
+          <td><p>113學年度</p></td>
+          <td><p>第二學期</p></td>
+          <td><p>班長、英文小老師</p></td>
+        </tr>
+        <tr>
+          <td style="background-color:rgb(167, 166, 159)"colspan="4"><h4>幹部經歷與服務學習</h4></td>
+        </tr>
+        <tr>
+          <td><p>111學年度</p></td>
+          <td colspan="3"><a href="#education">飢餓三十服務志工</a> <a>、活動典禮司儀</a></td>
+        </tr>
+        <tr>
+          <td><p>112學年度</p></td>
+          <td colspan="3"><p>國中技藝競賽服務志工、總務股長</p></td>
+        </tr>
+        <tr>
+          <td><p>113學年度</p></td>
+          <td colspan="3"><p>升學輔導員、畢聯會代表</p></td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+  </div>
+  <div id="education"> <br>
+    <h2 style="text-align:center;">服務學習</h2>
+    <div style="text-align:center;">
+      <img src="02.png" alt="30 image" style="height: 500px;">
+    </div>
+    <div style="text-align:center;">
+      <h3>相關簡介</h3>
+      <br>
+      <p>「飢餓三十」是世界展望會發起的全球人道救援行動。</p>
+      <p>由於天災人禍隨時都有可能發生,一且有緊急事件發生時,世界展望會可以迅速靈活的運用民眾的捐款,以
+        發揮最大的救援效果。</p>
+      <br>
+    </div>
+    <figure style="text-align:center"> <img src="301.png" class="figure-img img-fluid rounded">
+      <figcaption>
+        <h4 style="text-align:center">天災與氣候災害</h4>
+      </figcaption>
+      <br>
+    </figure>
+    <figure style="text-align:center"> <img src="302.png">
+      <figcaption>
+        <h4 style="text-align:center"  >貧富差距</h4>
+      </figcaption>
+    </figure><hr>
+  </div>
+  <div id="skills"> <br>
+    <h2 style="text-align:center;">個人作品集</h2>
+    <div style="text-align:center;"> <img  src="401.png" alt="Card image cap"></div>
+    <br>
+    <div>111學年度</div>
+    <br>
+    <p>我利用HTML、CSS、JQuery編寫一個商務網頁，並用API連結像是Facebook或是Twitter等社群平台。</p>
+    <a href="#">連接到我的網站</a><br>
+    <br>
+    <div style="text-align:center;"> <img  src="402.png" alt="Card image cap"></div>
+    <br>
+    <div >112學年度</div>
+    <br>
+    <p>112學年度我設計了一個商業網站，並精心配置的整理的網站的樣貌，也受邀參加了文創商業展，並在華山與松山文創展出。</p>
+    <a href="#">連接到我的網站</a>
+    <hr>
+  </div>
+  <div id="interests">
+  <h2 style="text-align:center">林婉瑜的未來讀書計畫表</h2>
+  <table border="1" style="text-align:center"width="100%">
+            <thead>
+              <tr style="background-color:#FAE9C2">
+                <th scope="col">完成</th>
+                <th scope="col">讀書計畫名稱</th>
+                <th scope="col">預計開始日期</th>
+                <th scope="col">預計完成時間</th>
+                <th scope="col">進度</th>
+              </tr>
+            </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" onclick="return false;" style="width:20px;height:20px;" checked></td>
+                  <td>取得TQC證照</td>
+                  <td>2021年5月</td>
+                  <td>2021年11月</td>
+                  <td><img src="tick.png" width="30" height="30"></td>
+                </tr> 
+                <tr>
+                  <td><input type="checkbox" onclick="return false;" style="width:20px;height:20px;" checked></td>
+                  <td>多益900分</td>
+                  <td>2021年5月</td>
+                  <td>2023年4月</td>
+                  <td><img src="tick.png" width="30" height="30"></td>
+                </tr> 
+                <tr>
+                  <td><input type="checkbox" onclick="return false;" style="width:20px;height:20px;"checked></td>
+                  <td>取得網管人員證照</td>
+                  <td>2021年6月</td>
+                  <td>2024年4月</td>
+                  <td><img src="tick.png" width="30" height="30"></td>
+                </tr> 
+                <tr>
+                  <td><input type="checkbox" onclick="return false;" style="width:20px;height:20px;" checked></td>
+                  <td>取得碩士學位</td>
+                  <td>2021年9月</td>
+                  <td>2025年7月</td>
+                  <td><img src="tick.png" width="30" height="30"></td>
+                </tr> 
+                <tr>
+                  <td><input type="checkbox" onclick="return false;" style="width:20px;height:20px;" checked></td>
+                  <td>出國留學深造</td>
+                  <td>2025年7月</td>
+                  <td>2027年6月</td>
+                  <td><img src="tick.png" width="30" height="30"></td>
+                </tr> 
+              </tbody>
+              </table>
+  </div>
+  <hr>
+</div>
+<div class="gridContainer clearfix"> 
+<br><br><br> <hr>
+</div>
+
+<script>
+    window.addEventListener("load", function () {
+        const loader = document.querySelector(".loader-wrapper"); // class叫loader
+        loader.classList.add("fadeOut");
+        
+        // loader.addEventListener("transitionend", () => {
+        //     loader.style.display = "none"; // 動畫結束後，隱藏
+        // });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+@charset "utf-8";
+/* 簡單流變媒體
+   注意: 流變媒體要求您必須移除 HTML 中媒體的高度和寬度屬性
+   http://www.alistapart.com/articles/fluid-images/ 
+*/
+img, object, embed, video {
+	max-width: 100%;
+}
+/* IE 6 不支援最大寬度，因此寬度預設為 100% */
+.ie6 img {
+	width:100%;
+}
+.body{
+	font-family:"Microsoft JhengHei UI";
+	background-color:	#0a193b;
+}
+.navbar {
+	overflow: hidden;
+	background-color: #394968;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	left: 0;
+	display: flex;
+    flex-direction: row;/*一排*/
+    justify-content: space-evenly;
+    align-items: center;
+	padding: 10px 0;
+	z-index: 1000; /*上下順序*/
+
+}
+
+/*
+	Dreamweaver 流變格線屬性
+	----------------------------------
+	dw-num-cols-mobile:		3;
+	dw-num-cols-tablet:		6;
+	dw-num-cols-desktop:	12;
+	dw-gutter-percentage:	25;
+	
+	靈感來自於 Ethan Marcotte 的「具回應功能的網頁設計」 
+	http://www.alistapart.com/articles/responsive-web-design
+	
+	以及 Joni Korpi 的「黃金格線系統」
+	http://goldengridsystem.com/
+*/
+
+/* 行動版面: 480px 以下。 */
+
+.gridContainer {
+	margin-left: auto;
+	margin-right: auto;
+	width: 93.3333%;
+	padding-left: 3.3333%;
+	padding-right: 3.3333%;
+	background-color:	#9aa2b0; /*改背景顏色最上*/
+}
+#LayoutDiv1 {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#LayoutDiv2 {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#about {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#experience {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+	text-align:center
+}
+#education {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#skills {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#interests {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+
+/* 表格版面: 481px 到 768px。樣式繼承自: 行動版面。 */
+
+@media only screen and (min-width: 481px) {
+.gridContainer {
+	width: 96.6666%;
+	padding-left: 1.6666%;
+	padding-right: 1.6666%;
+}
+#LayoutDiv1 {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#LayoutDiv2 {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#about {
+	clear: both;
+	float: none;
+	margin-left: 0;
+	width: auto;
+	display: block;
+	text-align:center
+}
+#experience {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#education {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#skills {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#interests {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+}
+
+/* 桌面版面: 769px 到最大 1232px。樣式繼承自: 行動版面和表格版面。 */
+
+@media only screen and (min-width: 769px) {
+.gridContainer {
+	width: 98.3333%;
+	max-width: 1232px;
+	padding-left: 0.8333%;
+	padding-right: 0.8333%;
+	margin: auto;
+}
+#LayoutDiv1 {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+	nav-left: auto;
+	position: fixed;
+}
+#LayoutDiv2 {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#about {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+	alignment-adjust: middle;
+}
+#experience {
+	clear: right;
+	float: none;
+	margin-left: 0%;
+	width: 100%;
+	display: inline;
+	table-layout: auto;
+}
+#education {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#skills {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+#interests {
+	clear: both;
+	float: left;
+	margin-left: 0;
+	width: 100%;
+	display: block;
+}
+}
